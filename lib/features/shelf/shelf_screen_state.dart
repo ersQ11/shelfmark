@@ -79,10 +79,25 @@ class _ShelfScreenState extends State<ShelfScreen> {
                 : () => _choose(null),
             child: RefreshIndicator(
               onRefresh: shelf.load,
-              child: ListView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.all(12),
-                children: [for (final entry in entries) _card(shelf, entry)],
+              child: LayoutBuilder(
+                builder: (context, constraints) => ListView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: const EdgeInsets.all(12),
+                  children: [
+                    if (constraints.maxWidth >= 600)
+                      Wrap(
+                        children: [
+                          for (final entry in entries)
+                            SizedBox(
+                              width: (constraints.maxWidth - 24) / 2,
+                              child: _card(shelf, entry),
+                            ),
+                        ],
+                      )
+                    else
+                      for (final entry in entries) _card(shelf, entry),
+                  ],
+                ),
               ),
             ),
           ),
@@ -119,7 +134,7 @@ class _ShelfScreenState extends State<ShelfScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ListTile(
-          title: Text(entry.bookTitle),
+          title: Text(model.titleFor(entry)),
           subtitle: Text(
             '${entry.status.label} · ${entry.pagesRead} pages\nTarget ${entry.targetDate.toIso8601String().split('T').first}',
           ),

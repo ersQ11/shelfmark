@@ -1,8 +1,8 @@
 # Decisions
 
 1. Open Library supplies work and edition metadata in one request. Alternative rejected was a static list. Owner Adil Tusipov.
-2. Search runs on the server. Alternative rejected was downloading and filtering the catalogue on the phone. Owner Adil Tusipov.
-3. Search runs on submission. Alternative rejected was a request for each keystroke. Owner Adil Tusipov.
+2. Search and paging run on the server. Alternative rejected was downloading and filtering the catalogue on the phone. Owner Adil Tusipov.
+3. The search waits 350 ms after typing stops. Alternative rejected was a request for each keystroke. Owner Adil Tusipov.
 4. Late responses use a request ID and a disposed guard. Alternative rejected was applying responses in arrival order. Owner Adil Tusipov.
 5. The last good page has a timestamp and its original query. Alternative rejected was returning saved books as though they matched the new search. Owner Adil Tusipov.
 6. The shelf stores a title snapshot with the Open Library work key. Alternative rejected was requiring a catalogue request to display every shelf row. Owner Adil Tusipov.

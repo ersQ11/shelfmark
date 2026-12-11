@@ -1,3 +1,4 @@
+import '../catalogue/book.dart';
 import 'reading_status.dart';
 
 class ShelfEntry {
@@ -18,6 +19,9 @@ class ShelfEntry {
   final int pagesRead;
   final DateTime targetDate;
   final String? note;
+
+  String titleFrom(Map<String, Book> catalogue) =>
+      catalogue[bookKey]?.title ?? bookTitle;
 
   factory ShelfEntry.fromJson(Map<String, Object?> json) {
     final id = json['id'];

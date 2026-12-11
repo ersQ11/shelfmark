@@ -18,6 +18,7 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
           child: TextField(
             controller: _query,
+            onChanged: catalogue.type,
             onSubmitted: catalogue.search,
             onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
             textInputAction: TextInputAction.search,
@@ -28,11 +29,14 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
             ),
           ),
         ),
-        if (catalogue.savedAt != null)
+        if (catalogue.savedAt case final saved?)
           ListTile(
             leading: const Icon(Icons.cloud_off_outlined),
             title: Text(
               'Offline · saved results for “${catalogue.savedQuery ?? catalogue.query}”',
+            ),
+            subtitle: Text(
+              'Saved ${MaterialLocalizations.of(context).formatCompactDate(saved.toLocal())}',
             ),
           ),
         Expanded(
@@ -75,6 +79,25 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
         )
       else
         for (final book in catalogue.books) _book(book),
+      if (catalogue.pageError case final error?)
+        Padding(
+          padding: const EdgeInsets.all(8),
+          child: Text(requestMessage(error)),
+        ),
+      if (catalogue.hasMore)
+        Padding(
+          padding: const EdgeInsets.all(12),
+          child: OutlinedButton(
+            onPressed: catalogue.loading ? null : catalogue.next,
+            child: catalogue.loading
+                ? const CircularProgressIndicator.adaptive()
+                : Text(
+                    catalogue.pageError == null
+                        ? 'Load more books'
+                        : 'Retry next page',
+                  ),
+          ),
+        ),
     ],
   );
 

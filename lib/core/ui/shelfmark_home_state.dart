@@ -18,6 +18,7 @@ class _ShelfmarkHomeState extends State<ShelfmarkHome> {
   void _select(int tab) {
     if (tab == 1) {
       final shelf = context.read<ShelfModel>();
+      shelf.rememberBooks(context.read<CatalogueModel>().books);
       if (!_shelfRequested) {
         _shelfRequested = true;
         unawaited(shelf.load());

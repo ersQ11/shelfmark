@@ -6,7 +6,7 @@ Shelfmark helps students find a book in Open Library and track their reading pro
 | --- | --- | --- | --- |
 | ![Login](docs/screenshot_login.png) | ![Catalogue](docs/screenshot_catalogue.png) | ![Book detail](docs/screenshot_book.png) | ![Reading shelf](docs/screenshot_shelf.png) |
 
-The catalogue searches Open Library when you submit the query. The reading shelf uses one column and displays the title stored with each entry.
+[Main flow recording (2:02)](docs/shelfmark-live-crud.mp4) · [Release About screenshot](docs/screenshot_about_release.png)
 
 ## Run
 
@@ -41,7 +41,7 @@ The [Postman collection](docs/shelfmark.postman_collection.json) runs the catalo
 
 ## Checks
 
-There are 37 offline tests, including eleven widget tests. See the [Android release verification](docs/release-verification.md) for the live HTTP and device checks.
+There are 38 offline tests, including eleven widget tests. The verification run on 11 December 2026 finished in 6.83 seconds wall time. See the [Android release verification](docs/release-verification.md) for the live HTTP and device checks.
 
 ```sh
 flutter analyze --no-pub
@@ -50,7 +50,7 @@ dart format --output=none --set-exit-if-changed .
 flutter test --no-pub
 ```
 
-`flutter analyze` reported no issues. The formatter checked 55 files with zero changes. The layer check produced no output. The baseline test suite is described in [release verification](docs/release-verification.md).
+`flutter analyze` reported no issues. The formatter checked 55 files with zero changes. The layer check produced no output. All 38 tests passed.
 
 ## Build a signed Android release
 
@@ -58,7 +58,7 @@ Use an ignored `android/key.properties` with `storeFile`, `storePassword`, `keyA
 
 ```sh
 flutter build apk --release --split-per-abi --target-platform android-arm64 \
-  --obfuscate --split-debug-info=releases/1.0.0/symbols \
+  --obfuscate --split-debug-info=releases/1.1.1/symbols \
   --dart-define-from-file=env/prod.json \
   --dart-define=SHELF_ORIGIN=https://YOUR-HTTPS-MOCK
 ```
@@ -70,7 +70,7 @@ For the offline APK, omit `SHELF_ORIGIN` and add `--dart-define=USE_FAKES=true`.
 #### Identity and version
 
 - [x] Final reverse-domain application ID and bundle ID are configured. See [Android Gradle](android/app/build.gradle.kts) and the [Xcode project](ios/Runner.xcodeproj/project.pbxproj).
-- [x] The version name and build number are `1.0.0+1`. See [pubspec.yaml](pubspec.yaml) and [CHANGELOG.md](CHANGELOG.md).
+- [x] The version name and build number are bumped to `1.1.1+3`. See [pubspec.yaml](pubspec.yaml) and [CHANGELOG.md](CHANGELOG.md).
 - [x] The display name and adaptive icon are Shelfmark. See [AndroidManifest.xml](android/app/src/main/AndroidManifest.xml) and [the adaptive icon](android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml).
 - [x] The Android 12+ splash uses the platform theme. See [styles.xml](android/app/src/main/res/values-v31/styles.xml).
 
@@ -85,12 +85,12 @@ For the offline APK, omit `SHELF_ORIGIN` and add `--dart-define=USE_FAKES=true`.
 #### Build and test
 
 - [x] The release uses production Dart defines from [env/prod.json](env/prod.json). The archived signed APK has offline demo data enabled.
-- [x] Obfuscation and split debug info were used. The matching symbols and hashes are saved with the signed build. See [release verification](docs/release-verification.md).
+- [x] Obfuscation and split debug info were used. The matching symbols and hashes are saved with both available signed builds. See [release verification](docs/release-verification.md).
 - [ ] Install the published APK from a file and verify it on a physical phone using mobile data.
 - [ ] Repeat first launch, an offline launch, camera refusal and rotation on the physical phone. The emulator and widget checks are documented separately.
-- [ ] Verify the release About screen on a device and capture version, mode, environment and host.
+- [x] The installed release About screen shows version, mode, environment and host. See [screenshot_about_release.png](docs/screenshot_about_release.png).
 
-The signed demo APK and its symbols are retained under `releases/1.0.0/`. The hosted HTTPS shelf endpoint and publication remain open.
+Signed Android packages for the baseline and the final build are distributed through [GitHub Releases](https://github.com/ersQ11/shelfmark/releases). The hosted HTTPS shelf endpoint and the physical-phone run remain open.
 
 | Team member | Areas |
 | --- | --- |
@@ -99,10 +99,10 @@ The signed demo APK and its symbols are retained under `releases/1.0.0/`. The ho
 ## Decisions
 
 1. Adil Tusipov chose Open Library for catalogue data and nested edition metadata.
-2. Adil Tusipov chose API-side search with a bounded result set.
-3. Adil Tusipov uses explicit search submission and a request ID to ignore superseded responses.
+2. Adil Tusipov chose API-side search and paging to limit transferred results.
+3. Adil Tusipov added a 350 ms debounce and a request ID to handle rapid query changes.
 4. Adil Tusipov stored the original query and timestamp with the last good catalogue page.
-5. Adil Tusipov stores the title with each shelf entry so the shelf can display it without a catalogue request.
+5. Adil Tusipov saved a book title snapshot so shelf entries remain readable when the corresponding catalogue book is unavailable.
 6. Adil Tusipov used secure storage for the session and preferences for theme, the default shelf filter and the photo path.
 7. Adil Tusipov kept the public catalogue requests free of session authorization headers.
 8. Adil Tusipov added deterministic fake repositories for the offline demo and local regression tests.

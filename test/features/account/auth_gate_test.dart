@@ -214,9 +214,7 @@ void main() {
     expect(await shelf.getAll(), hasLength(1));
   });
 
-  testWidgets('shelf keeps a readable single column with large text', (
-    tester,
-  ) async {
+  testWidgets('shelf changes layout at 600 with large text', (tester) async {
     final shelf = FakeShelfRepository();
     for (final title in ['First book', 'Second book']) {
       await shelf.create(
@@ -247,7 +245,7 @@ void main() {
     expect(tester.getCenter(first).dx, tester.getCenter(second).dx);
     tester.view.physicalSize = const Size(610, 800);
     await tester.pumpAndSettle();
-    expect(tester.getCenter(first).dx, tester.getCenter(second).dx);
+    expect(tester.getCenter(first).dx, lessThan(tester.getCenter(second).dx));
     expect(tester.takeException(), isNull);
   });
 
@@ -312,8 +310,8 @@ void main() {
       PackageInfo.setMockInitialValues(
         appName: 'Shelfmark',
         packageName: 'kz.adil.shelfmark',
-        version: '1.0.0',
-        buildNumber: '1',
+        version: '1.1.0',
+        buildNumber: '2',
         buildSignature: '',
       );
       await tester.pumpWidget(app());
@@ -327,7 +325,7 @@ void main() {
       await tester.ensureVisible(find.text('About'));
       await tester.tap(find.text('About'));
       await tester.pumpAndSettle();
-      expect(find.text('1.0.0 (1)'), findsOneWidget);
+      expect(find.text('1.1.0 (2)'), findsOneWidget);
       expect(find.text(Env.host), findsOneWidget);
     },
   );

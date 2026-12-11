@@ -6,6 +6,7 @@ import 'package:http/testing.dart';
 import 'package:shelfmark/core/api/api_client.dart';
 import 'package:shelfmark/core/api/api_exception.dart';
 import 'package:shelfmark/core/storage/secure_store.dart';
+import 'package:shelfmark/features/catalogue/fake_catalogue_repository.dart';
 import 'package:shelfmark/features/shelf/fake_shelf_repository.dart';
 import 'package:shelfmark/features/shelf/http_shelf_repository.dart';
 import 'package:shelfmark/features/shelf/reading_status.dart';
@@ -46,6 +47,13 @@ void main() {
         ),
       ),
     );
+  });
+
+  test('join displays catalogue title with a stable fallback', () {
+    final entry = sample();
+    final book = FakeCatalogueRepository.books.first;
+    expect(entry.titleFrom({}), 'Saved title');
+    expect(entry.titleFrom({book.key: book}), book.title);
   });
 
   test('create, filter, edit and delete use the repository result', () async {

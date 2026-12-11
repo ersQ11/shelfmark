@@ -53,13 +53,16 @@ void main() {
     );
   });
 
-  test('submitting a different query replaces the book list', () async {
+  test('pagination grows and replaces the old query', () async {
     final model = CatalogueModel(FakeCatalogueRepository(), () async {});
-    addTearDown(model.dispose);
-    await model.search('Austen');
-    expect(model.books.map((book) => book.title), contains('Emma'));
-    await model.search('Tolkien');
-    expect(model.books.map((book) => book.title), ['The Hobbit']);
+    await model.search('Jane Austen');
+    expect(model.books, hasLength(2));
+    await model.next();
+    expect(model.books, hasLength(3));
+    expect(model.hasMore, isFalse);
+    await model.search('Hobbit');
+    expect(model.books.single.title, 'The Hobbit');
+    model.dispose();
   });
 
   test('catalogue represents offline and retries', () async {

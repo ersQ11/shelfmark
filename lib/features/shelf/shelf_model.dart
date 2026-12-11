@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../core/api/api_exception.dart';
+import '../catalogue/book.dart';
 import 'reading_status.dart';
 import 'shelf_entry.dart';
 import 'shelf_repository.dart';
@@ -12,6 +13,7 @@ class ShelfModel extends ChangeNotifier {
   final Future<void> Function() onUnauthorized;
 
   List<ShelfEntry> entries = const [];
+  final Map<String, Book> _catalogue = {};
   bool loading = false;
   bool saving = false;
   ApiException? error;
@@ -22,6 +24,14 @@ class ShelfModel extends ChangeNotifier {
   List<ShelfEntry> forStatus(ReadingStatus? status) => status == null
       ? entries
       : entries.where((entry) => entry.status == status).toList();
+
+  void rememberBooks(List<Book> books) {
+    for (final book in books) {
+      _catalogue[book.key] = book;
+    }
+  }
+
+  String titleFor(ShelfEntry entry) => entry.titleFrom(_catalogue);
 
   Future<void> load() async {
     if (loading || saving || _disposed) return;
