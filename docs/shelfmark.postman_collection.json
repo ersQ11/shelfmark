@@ -1,0 +1,183 @@
+{
+  "info": {
+    "name": "Shelfmark API checks",
+    "description": "Run in order against Open Library and a disposable local json-server fixture.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "shelfOrigin",
+      "value": "http://127.0.0.1:3000"
+    },
+    {
+      "key": "entryId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Catalogue search",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "https://openlibrary.org/search.json?q=Jane%20Austen&page=1&limit=2&fields=key,title,author_name,first_publish_year,editions,editions.key,editions.title"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.expect(pm.response.json().docs).to.be.an(\"array\").that.is.not.empty;"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create shelf entry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{shelfOrigin}}/shelf",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookKey\": \"/works/OL82563W\",\n  \"bookTitle\": \"Pride and Prejudice\",\n  \"status\": \"reading\",\n  \"pagesRead\": 0,\n  \"targetDate\": \"2027-01-15T00:00:00.000Z\",\n  \"note\": \"Disposable API verification entry\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set(\"entryId\", String(pm.response.json().id));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read shelf entry",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{shelfOrigin}}/shelf/{{entryId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update reading progress",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{shelfOrigin}}/shelf/{{entryId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookKey\": \"/works/OL82563W\",\n  \"bookTitle\": \"Pride and Prejudice\",\n  \"status\": \"reading\",\n  \"pagesRead\": 42,\n  \"targetDate\": \"2027-01-15T00:00:00.000Z\",\n  \"note\": \"Disposable API verification entry\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.expect(pm.response.json().pagesRead).to.equal(42);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List shelf entries",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{shelfOrigin}}/shelf"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete shelf entry",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{shelfOrigin}}/shelf/{{entryId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Confirm removed entry",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{shelfOrigin}}/shelf/{{entryId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

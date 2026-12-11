@@ -1,0 +1,126 @@
+{
+  "Catalogue search": {
+    "method": "GET",
+    "url": "https://openlibrary.org/search.json?q=Jane%20Austen&page=1&limit=2&fields=key,title,author_name,first_publish_year,editions,editions.key,editions.title",
+    "status": 200,
+    "body": {
+      "numFound": 5974,
+      "start": 0,
+      "numFoundExact": true,
+      "num_found": 5974,
+      "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+      "q": "Jane Austen",
+      "offset": null,
+      "docs": [
+        {
+          "author_name": [
+            "Jane Austen"
+          ],
+          "first_publish_year": 1813,
+          "key": "/works/OL66554W",
+          "title": "Pride and Prejudice",
+          "editions": {
+            "numFound": 4042,
+            "start": 0,
+            "numFoundExact": true,
+            "docs": [
+              {
+                "key": "/books/OL50444320M",
+                "title": "Pride and Prejudice"
+              }
+            ]
+          }
+        },
+        {
+          "author_name": [
+            "Jane Austen"
+          ],
+          "first_publish_year": 1815,
+          "key": "/works/OL66513W",
+          "title": "Emma",
+          "editions": {
+            "numFound": 2262,
+            "start": 0,
+            "numFoundExact": true,
+            "docs": [
+              {
+                "key": "/books/OL24657617M",
+                "title": "The novels and letters of Jane Austen"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "Create shelf entry": {
+    "method": "POST",
+    "url": "http://127.0.0.1:3137/shelf",
+    "status": 201,
+    "body": {
+      "bookKey": "/works/OL82563W",
+      "bookTitle": "Pride and Prejudice",
+      "status": "reading",
+      "pagesRead": 0,
+      "targetDate": "2027-01-15T00:00:00.000Z",
+      "note": "Disposable API verification entry",
+      "id": 1
+    }
+  },
+  "Read shelf entry": {
+    "method": "GET",
+    "url": "http://127.0.0.1:3137/shelf/1",
+    "status": 200,
+    "body": {
+      "bookKey": "/works/OL82563W",
+      "bookTitle": "Pride and Prejudice",
+      "status": "reading",
+      "pagesRead": 0,
+      "targetDate": "2027-01-15T00:00:00.000Z",
+      "note": "Disposable API verification entry",
+      "id": 1
+    }
+  },
+  "Update reading progress": {
+    "method": "PUT",
+    "url": "http://127.0.0.1:3137/shelf/1",
+    "status": 200,
+    "body": {
+      "bookKey": "/works/OL82563W",
+      "bookTitle": "Pride and Prejudice",
+      "status": "reading",
+      "pagesRead": 42,
+      "targetDate": "2027-01-15T00:00:00.000Z",
+      "note": "Disposable API verification entry",
+      "id": 1
+    }
+  },
+  "List shelf entries": {
+    "method": "GET",
+    "url": "http://127.0.0.1:3137/shelf",
+    "status": 200,
+    "body": [
+      {
+        "bookKey": "/works/OL82563W",
+        "bookTitle": "Pride and Prejudice",
+        "status": "reading",
+        "pagesRead": 42,
+        "targetDate": "2027-01-15T00:00:00.000Z",
+        "note": "Disposable API verification entry",
+        "id": 1
+      }
+    ]
+  },
+  "Delete shelf entry": {
+    "method": "DELETE",
+    "url": "http://127.0.0.1:3137/shelf/1",
+    "status": 200,
+    "body": {}
+  },
+  "Confirm removed entry": {
+    "method": "GET",
+    "url": "http://127.0.0.1:3137/shelf/1",
+    "status": 404,
+    "body": {}
+  }
+}

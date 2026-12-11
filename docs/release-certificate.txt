@@ -1,0 +1,20 @@
+Owner: CN=Shelfmark Release
+Issuer: CN=Shelfmark Release
+Serial number: 27812a941ac8cf86
+Valid from: Wed Dec 09 15:15:36 ALMT 2026 until: Sun Apr 26 15:15:36 ALMT 2054
+Certificate fingerprints:
+	 SHA1: 9E:9D:8A:E6:4D:6C:5F:D0:FE:82:53:9E:E7:C7:C9:1B:CE:F7:75:75
+	 SHA256: 7C:24:3C:C0:08:14:0D:18:CF:13:59:B7:A3:37:9C:67:00:F4:20:B0:69:37:E9:55:C6:EB:57:4A:6E:60:4C:96
+Signature algorithm name: SHA384withRSA
+Subject Public Key Algorithm: 2048-bit RSA key
+Version: 3
+
+Extensions:
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 57 88 1C B5 3B F7 90 5C   2C B7 93 4F 8C 2D BA 09  W...;..\,..O.-..
+0010: 3B 38 84 DE                                        ;8..
+]
+]
